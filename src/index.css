@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Cream/White backgrounds */
+    --background: 40 30% 97%;
+    --foreground: 150 30% 10%;
+
+    --card: 40 25% 99%;
+    --card-foreground: 150 30% 10%;
+
+    --popover: 40 25% 99%;
+    --popover-foreground: 150 30% 10%;
+
+    /* Deep green - Senegal national growth */
+    --primary: 152 55% 22%;
+    --primary-foreground: 40 30% 97%;
+
+    /* Cream secondary */
+    --secondary: 40 25% 93%;
+    --secondary-foreground: 150 30% 15%;
+
+    --muted: 40 20% 94%;
+    --muted-foreground: 150 10% 45%;
+
+    /* Gold accent - Excellence */
+    --accent: 42 78% 55%;
+    --accent-foreground: 150 30% 10%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 20% 88%;
+    --input: 40 20% 88%;
+    --ring: 152 55% 22%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --gold: 42 78% 55%;
+    --gold-light: 42 70% 70%;
+    --gold-dark: 42 80% 40%;
+    --green-light: 152 40% 40%;
+    --green-dark: 152 60% 15%;
+    --blue-accent: 210 70% 50%;
+    --blue-light: 210 60% 65%;
+    --cream: 40 30% 97%;
+    --cream-dark: 40 25% 92%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(152 60% 15%), hsl(152 55% 22%), hsl(152 40% 30%));
+    --gradient-gold: linear-gradient(135deg, hsl(42 78% 55%), hsl(42 70% 65%));
+    --gradient-card: linear-gradient(145deg, hsl(40 25% 99%), hsl(40 20% 96%));
+    --gradient-blue: linear-gradient(135deg, hsl(210 70% 50%), hsl(210 60% 60%));
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px -2px hsl(152 30% 20% / 0.08);
+    --shadow-md: 0 8px 24px -8px hsl(152 30% 20% / 0.12);
+    --shadow-lg: 0 16px 48px -12px hsl(152 30% 20% / 0.16);
+    --shadow-gold: 0 8px 24px -8px hsl(42 78% 55% / 0.3);
+
+    --sidebar-background: 152 55% 22%;
+    --sidebar-foreground: 40 30% 97%;
+    --sidebar-primary: 42 78% 55%;
+    --sidebar-primary-foreground: 150 30% 10%;
+    --sidebar-accent: 152 40% 30%;
+    --sidebar-accent-foreground: 40 30% 97%;
+    --sidebar-border: 152 40% 28%;
+    --sidebar-ring: 42 78% 55%;
+  }
+
+  .dark {
+    --background: 150 20% 8%;
+    --foreground: 40 30% 95%;
+    --card: 150 18% 12%;
+    --card-foreground: 40 30% 95%;
+    --popover: 150 18% 12%;
+    --popover-foreground: 40 30% 95%;
+    --primary: 152 50% 40%;
+    --primary-foreground: 150 30% 8%;
+    --secondary: 150 15% 18%;
+    --secondary-foreground: 40 30% 90%;
+    --muted: 150 15% 18%;
+    --muted-foreground: 40 15% 60%;
+    --accent: 42 78% 55%;
+    --accent-foreground: 150 30% 8%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 150 15% 20%;
+    --input: 150 15% 20%;
+    --ring: 152 50% 40%;
+    --sidebar-background: 150 20% 6%;
+    --sidebar-foreground: 40 30% 95%;
+    --sidebar-primary: 42 78% 55%;
+    --sidebar-primary-foreground: 150 30% 8%;
+    --sidebar-accent: 150 18% 15%;
+    --sidebar-accent-foreground: 40 30% 95%;
+    --sidebar-border: 150 15% 15%;
+    --sidebar-ring: 42 78% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-gold);
+  }
+
+  .text-gradient-green {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--green-light)));
+  }
+
+  .bg-hero {
+    background: var(--gradient-hero);
+  }
+
+  .bg-gradient-gold {
+    background: var(--gradient-gold);
+  }
+
+  .bg-gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .bg-gradient-blue {
+    background: var(--gradient-blue);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-sm);
+  }
+
+  .shadow-card-hover {
+    box-shadow: var(--shadow-md);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+
+  .glass-card {
+    @apply backdrop-blur-xl border;
+    background: hsl(var(--card) / 0.85);
+  }
+}
