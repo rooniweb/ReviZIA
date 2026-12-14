@@ -12,70 +12,9 @@ Projet incubé au programme LabIN de Sonatel.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    subgraph Client["Application web — React 18 · Vite · TypeScript"]
-        direction TB
-        PUB["Site public<br/>landing · inscription · i18n FR/EN"]
-        ROLES["Espaces par rôle<br/>élève · enseignant · parent<br/>établissement · administrateur"]
-        LAB["Labo immersif 3D<br/>React Three Fiber · modèles GLB"]
-        WS["Espace de révision<br/>chat · notes · documents"]
-    end
+![Architecture de RéviZIA](docs/schema-architecture.svg)
 
-    subgraph Backend["Backend Supabase"]
-        direction TB
-        AUTH["Auth + rôles<br/>sessions · réinitialisation"]
-        DB[("PostgreSQL<br/>31 tables · 80+ fonctions SQL<br/>RLS par rôle et par école")]
-        STO[("Storage<br/>cours · médias · modèles 3D")]
-        EF["Edge Functions Deno<br/>10 services"]
-    end
-
-    subgraph AI["Services IA"]
-        direction TB
-        LLM["LLM Gemini<br/>tuteur · quiz · fiches · images"]
-        OCR["Extraction de texte<br/>PDF · images · OCR"]
-        VOICE["ElevenLabs<br/>synthèse vocale · podcasts"]
-        STT["Transcription audio"]
-    end
-
-    PUB --> AUTH
-    ROLES --> AUTH
-    ROLES --> DB
-    LAB --> DB
-    LAB --> STO
-    WS --> EF
-    ROLES --> EF
-    EF --> DB
-    EF --> STO
-    EF --> LLM
-    EF --> OCR
-    EF --> VOICE
-    EF --> STT
-```
-
-### Parcours d'un cours importé
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor E as Élève ou enseignant
-    participant App as Application web
-    participant ST as Storage
-    participant FN as Edge Functions
-    participant IA as LLM Gemini
-    participant DB as PostgreSQL
-
-    E->>App: Importe un cours (PDF, image, audio)
-    App->>ST: Dépose le fichier
-    App->>FN: process-document / extract-text
-    FN->>IA: Extraction et structuration du contenu
-    FN->>DB: Enregistre le document et ses métadonnées
-    E->>App: Demande un quiz, une fiche ou un podcast
-    App->>FN: workspace-chat / generate-podcast
-    FN->>IA: Génération adaptée au niveau de l'élève
-    FN->>DB: Historise la génération et la séance
-    DB-->>App: Mise à jour de la maîtrise par matière
-```
+<sub>Schéma modifiable : ouvrir <code>docs/schema-architecture.excalidraw</code> sur <a href="https://excalidraw.com">excalidraw.com</a>.</sub>
 
 ---
 
