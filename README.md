@@ -39,6 +39,7 @@ Projet incubé au programme LabIN de Sonatel.
 | `elevenlabs-tts` · `workspace-stt` | Synthèse vocale et transcription audio |
 | `workspace-image` | Génération d'illustrations pédagogiques |
 | `seed-knowledge-base` · `seed-moustapha` | Fiches de synthèse du programme et compte élève de démonstration |
+| `ensure-visitor` | Création du compte visiteur partagé (adresse fixe, aucun paramètre accepté) |
 
 ## Stack technique
 
@@ -70,7 +71,13 @@ Le suivi produit est tenu à jour dans `docs/` :
 - [`docs/MASTER_TODO.md`](docs/MASTER_TODO.md) — backlog priorisé
 - [`docs/KNOWLEDGE_HUB.md`](docs/KNOWLEDGE_HUB.md) — refonte de la bibliothèque de connaissances
 
-En résumé : site public, espaces enseignant et administrateur, analytics réels et gestion de classes livrés ; espaces élève et parent partiellement livrés ; labo immersif en cours (V2).
+En résumé (d'après `docs/PRODUCT_STATUS.md`, état au 15 décembre 2026) :
+
+- **Livré** : site public (accueil, inscription et connexion par rôle, FR / EN), espace enseignant (analytics réels, classes, codes d'invitation, devoirs avec échéance), analytics administrateur (DAU/MAU, activité par école, maîtrise nationale par matière).
+- **Partiel** : espace élève (plan de révision adaptatif et recommandations v2 à venir), espace parent (emails d'alerte et notifications push à venir).
+- **En cours** : labo immersif V2 ; priorité à 1 ou 2 chapitres complets avec viewer 3D et contenu réel en base.
+- **Compte visiteur** (15 décembre 2026) : la page de connexion affiche les identifiants d'un compte de démonstration partagé (rôle élève) et un bouton pour les préremplir. Ce qui y est ajouté est visible par les autres visiteurs : n'y déposez aucune donnée personnelle.
+- **À durcir** : rate limiting, journaux d'audit et suivi des erreurs IA restent à faire.
 
 ## Version précédente
 

@@ -17,7 +17,7 @@ export type Database = {
       ai_generations: {
         Row: {
           audio_url: string | null
-          content: Json
+          content: NonNullable<Json>
           created_at: string
           document_id: string | null
           id: string
@@ -25,9 +25,10 @@ export type Database = {
           type: Database["public"]["Enums"]["generation_type"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           audio_url?: string | null
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           document_id?: string | null
           id?: string
@@ -37,7 +38,7 @@ export type Database = {
         }
         Update: {
           audio_url?: string | null
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           document_id?: string | null
           id?: string
@@ -59,16 +60,17 @@ export type Database = {
         Row: {
           assignment_id: string
           id: string
-          payload: Json
+          payload: NonNullable<Json>
           score: number | null
           status: string
           student_id: string
           submitted_at: string
         }
+        ComputedFields: never
         Insert: {
           assignment_id: string
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           score?: number | null
           status?: string
           student_id: string
@@ -77,7 +79,7 @@ export type Database = {
         Update: {
           assignment_id?: string
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           score?: number | null
           status?: string
           student_id?: string
@@ -101,12 +103,13 @@ export type Database = {
           due_at: string | null
           id: string
           kind: string
-          payload: Json
+          payload: NonNullable<Json>
           subject: string | null
           teacher_id: string
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           class_id: string
           created_at?: string
@@ -114,7 +117,7 @@ export type Database = {
           due_at?: string | null
           id?: string
           kind?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           subject?: string | null
           teacher_id: string
           title: string
@@ -127,7 +130,7 @@ export type Database = {
           due_at?: string | null
           id?: string
           kind?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           subject?: string | null
           teacher_id?: string
           title?: string
@@ -156,6 +159,7 @@ export type Database = {
           total_questions: number | null
           xp_earned: number | null
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string | null
@@ -204,6 +208,7 @@ export type Database = {
           school: string
           total_xp: number | null
         }
+        ComputedFields: never
         Insert: {
           avatar_emoji?: string | null
           battles_played?: number | null
@@ -239,29 +244,30 @@ export type Database = {
           created_at: string
           id: string
           parent_id: string
-          payload: Json
+          payload: NonNullable<Json>
           read_at: string | null
           severity: string
           type: string
         }
+        ComputedFields: never
         Insert: {
-          alert_day?: string | null
+          alert_day?: never
           child_id: string
           created_at?: string
           id?: string
           parent_id: string
-          payload?: Json
+          payload?: NonNullable<Json>
           read_at?: string | null
           severity?: string
           type: string
         }
         Update: {
-          alert_day?: string | null
+          alert_day?: never
           child_id?: string
           created_at?: string
           id?: string
           parent_id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           read_at?: string | null
           severity?: string
           type?: string
@@ -275,6 +281,7 @@ export type Database = {
           joined_at: string
           student_id: string
         }
+        ComputedFields: never
         Insert: {
           class_id: string
           id?: string
@@ -305,6 +312,7 @@ export type Database = {
           subject: string
           teacher_id: string
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string
           class_id: string
@@ -344,6 +352,7 @@ export type Database = {
           serie: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -394,6 +403,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content?: string
           created_at?: string
@@ -441,6 +451,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           extracted_text?: string | null
@@ -477,15 +488,16 @@ export type Database = {
           chapter_id: string
           earned_at: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           badge_type: string
           chapter_id: string
           earned_at?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           user_id: string
         }
         Update: {
@@ -493,7 +505,7 @@ export type Database = {
           chapter_id?: string
           earned_at?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           user_id?: string
         }
         Relationships: []
@@ -515,6 +527,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author?: string
           class_id?: string | null
@@ -574,6 +587,7 @@ export type Database = {
           subject: string
           ticket_key: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string
           author_name?: string
@@ -604,6 +618,7 @@ export type Database = {
           reason: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           delta: number
@@ -630,6 +645,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           updated_at?: string
@@ -657,6 +673,7 @@ export type Database = {
           topic: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           credits_cost?: number | null
@@ -700,7 +717,7 @@ export type Database = {
           author_id: string | null
           avg_rating: number
           consultations_count: number
-          content: Json
+          content: NonNullable<Json>
           created_at: string
           description: string | null
           id: string
@@ -715,11 +732,12 @@ export type Database = {
           topic: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           avg_rating?: number
           consultations_count?: number
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           description?: string | null
           id?: string
@@ -738,7 +756,7 @@ export type Database = {
           author_id?: string | null
           avg_rating?: number
           consultations_count?: number
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           description?: string | null
           id?: string
@@ -764,6 +782,7 @@ export type Database = {
           id: string
           module_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_fcfa: number
           author_id: string
@@ -804,6 +823,7 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           battles_played?: number | null
           battles_won?: number | null
@@ -846,18 +866,19 @@ export type Database = {
           id: string
           kind: string
           occurred_at: string
-          payload: Json
+          payload: NonNullable<Json>
           score: number | null
           subject: string | null
           topic: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           duration_seconds?: number | null
           id?: string
           kind: string
           occurred_at?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           score?: number | null
           subject?: string | null
           topic?: string | null
@@ -868,7 +889,7 @@ export type Database = {
           id?: string
           kind?: string
           occurred_at?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           score?: number | null
           subject?: string | null
           topic?: string | null
@@ -884,10 +905,11 @@ export type Database = {
           id: string
           is_active: boolean
           name: string
-          params: Json
+          params: NonNullable<Json>
           segment: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -895,7 +917,7 @@ export type Database = {
           id?: string
           is_active?: boolean
           name: string
-          params?: Json
+          params?: NonNullable<Json>
           segment: string
           updated_at?: string
         }
@@ -906,7 +928,7 @@ export type Database = {
           id?: string
           is_active?: boolean
           name?: string
-          params?: Json
+          params?: NonNullable<Json>
           segment?: string
           updated_at?: string
         }
@@ -922,6 +944,7 @@ export type Database = {
           parent_id: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           child_id: string
@@ -952,6 +975,7 @@ export type Database = {
           updated_by: string | null
           value: number
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           key: string
@@ -984,6 +1008,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -1024,6 +1049,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string
           id?: string
@@ -1065,6 +1091,7 @@ export type Database = {
           verified_at: string | null
           verified_by: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           city?: string | null
@@ -1111,6 +1138,7 @@ export type Database = {
           topic: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           created_at?: string
@@ -1142,6 +1170,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1160,17 +1189,18 @@ export type Database = {
         Row: {
           created_at: string
           id: string
-          messages: Json
+          messages: NonNullable<Json>
           source_doc_ids: string[]
           subject: string | null
           title: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
-          messages?: Json
+          messages?: NonNullable<Json>
           source_doc_ids?: string[]
           subject?: string | null
           title?: string
@@ -1180,7 +1210,7 @@ export type Database = {
         Update: {
           created_at?: string
           id?: string
-          messages?: Json
+          messages?: NonNullable<Json>
           source_doc_ids?: string[]
           subject?: string | null
           title?: string
@@ -1195,19 +1225,20 @@ export type Database = {
           created_at: string
           id: string
           kind: string
-          metadata: Json
+          metadata: NonNullable<Json>
           source_doc_ids: string[]
           subject: string | null
           title: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content?: string
           created_at?: string
           id?: string
           kind?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           source_doc_ids?: string[]
           subject?: string | null
           title: string
@@ -1219,7 +1250,7 @@ export type Database = {
           created_at?: string
           id?: string
           kind?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           source_doc_ids?: string[]
           subject?: string | null
           title?: string
@@ -1243,6 +1274,7 @@ export type Database = {
           school: string | null
           total_xp: number | null
         }
+        ComputedFields: never
         Insert: {
           battles_played?: never
           battles_won?: never
@@ -1287,8 +1319,8 @@ export type Database = {
         Args: { _parent: string }
         Returns: number
       }
-      _gen_class_code: { Args: never; Returns: string }
-      _gen_school_code: { Args: never; Returns: string }
+      _gen_class_code: { Args: Record<PropertyKey, never>; Returns: string }
+      _gen_school_code: { Args: Record<PropertyKey, never>; Returns: string }
       admin_assign_teacher: {
         Args: { _class_id: string; _subject: string; _teacher_id: string }
         Returns: string
@@ -1325,7 +1357,7 @@ export type Database = {
         Returns: string
       }
       admin_list_classes: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           groupe: string
@@ -1381,8 +1413,14 @@ export type Database = {
         Returns: undefined
       }
       compute_child_alerts: { Args: { _parent?: string }; Returns: number }
-      compute_child_alerts_for_all: { Args: never; Returns: number }
-      generate_child_invite_code: { Args: never; Returns: string }
+      compute_child_alerts_for_all: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      generate_child_invite_code: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       get_admin_class_ranking: {
         Args: { _limit?: number }
         Returns: {
@@ -1398,14 +1436,14 @@ export type Database = {
         }[]
       }
       get_admin_monthly_active: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           month_label: string
           users: number
         }[]
       }
       get_admin_overview: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           active_schools: number
           avg_score: number
@@ -1423,7 +1461,7 @@ export type Database = {
         }[]
       }
       get_admin_subject_heatmap: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           avg_mastery: number
           students_count: number
@@ -1454,7 +1492,7 @@ export type Database = {
         }[]
       }
       get_parent_children: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           avg_score: number
           battles_played: number
@@ -1531,7 +1569,7 @@ export type Database = {
         }[]
       }
       get_teacher_class_performance: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           avg_score: number
           class_name: string
@@ -1539,7 +1577,7 @@ export type Database = {
         }[]
       }
       get_teacher_overview: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           course_notes_count: number
           mcq_generated: number
@@ -1556,7 +1594,7 @@ export type Database = {
         }[]
       }
       get_teacher_subject_heatmap: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           avg_mastery: number
           students_count: number
@@ -1575,7 +1613,7 @@ export type Database = {
         }[]
       }
       get_teacher_weekly_engagement: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           active_students: number
           week_label: string
@@ -1609,7 +1647,7 @@ export type Database = {
         Args: { _approve: boolean; _module_id: string }
         Returns: undefined
       }
-      lab_get_wallet: { Args: never; Returns: number }
+      lab_get_wallet: { Args: Record<PropertyKey, never>; Returns: number }
       lab_list_library: {
         Args: { _mode?: string; _subject?: string; _topic?: string }
         Returns: {
@@ -1651,7 +1689,7 @@ export type Database = {
       }
       mark_alert_read: { Args: { _alert_id: string }; Returns: undefined }
       my_schools: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           city: string
           code: string
@@ -1665,7 +1703,7 @@ export type Database = {
       }
       offer_delete: { Args: { _id: string }; Returns: undefined }
       offer_list: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           created_by: string | null
@@ -1673,7 +1711,7 @@ export type Database = {
           id: string
           is_active: boolean
           name: string
-          params: Json
+          params: NonNullable<Json>
           segment: string
           updated_at: string
         }[]
@@ -1701,7 +1739,7 @@ export type Database = {
       }
       parent_redeem_code: { Args: { _code: string }; Returns: string }
       pricing_list: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           category: string | null
           key: string
@@ -1811,7 +1849,7 @@ export type Database = {
         }[]
       }
       student_list_classes: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           groupe: string
           id: string
@@ -1869,7 +1907,7 @@ export type Database = {
         Returns: string
       }
       teacher_list_classes: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           assignments_count: number
           created_at: string
@@ -1928,12 +1966,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1957,11 +1995,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1982,11 +2020,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -2007,11 +2045,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -2024,11 +2062,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }

@@ -1,5 +1,11 @@
 # RéviZIA — Master TODO
 
+## Accès visiteur — 15 décembre 2026
+- [x] Compte visiteur partagé dédié avec rôle élève.
+- [x] Identifiants visibles sur `/auth` et bouton de préremplissage.
+- [x] Avertissement sur les données partagées, en français et en anglais.
+- [x] Connexion réelle, tests du préremplissage et affichage mobile vérifiés.
+
 > Source de vérité du backlog produit. Toujours consulter avant d'implémenter une feature.
 > Légende : `[ ]` à faire · `[~]` en cours · `[x]` livré
 > Dernière mise à jour : 21 juillet 2026 — Priorité P0 : vertical slice Labo (1-2 chapitres complets avec 3D réelle).
