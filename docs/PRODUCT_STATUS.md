@@ -1,5 +1,9 @@
 # RéviZIA — Product Status
 
+## Ajout du 15 décembre 2026 — Accès visiteur
+
+Compte visiteur partagé créé et connexion réelle vérifiée vers `/student`. La page `/auth` affiche l’email et le mot de passe publics, avec un bouton de préremplissage. Un avertissement précise que les ajouts sont accessibles aux autres visiteurs et interdit le dépôt de données personnelles. Affichage mobile et tests du préremplissage vérifiés. Aucun compte personnel réutilisé, aucun rôle administrateur attribué.
+
 > Vérité produit : ce qui fonctionne réellement, ce qui est partiel, ce qui manque.
 > Légende : ✅ livré · ⚠️ partiel/mocké · ❌ manquant · 🔒 manuel hors code
 

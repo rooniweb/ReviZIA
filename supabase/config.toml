@@ -18,6 +18,9 @@ verify_jwt = true
 [functions.seed-moustapha]
 verify_jwt = false
 
+[functions.ensure-visitor]
+verify_jwt = false
+
 [functions.zia-lab-chat]
 verify_jwt = true
 

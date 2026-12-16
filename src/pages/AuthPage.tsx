@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { GraduationCap, Loader2, Globe, Heart, Users } from "lucide-react";
+import { VISITOR_ACCOUNT } from "@/lib/visitorAccount";
 
 type Role = "student" | "teacher" | "parent";
 
@@ -209,6 +210,41 @@ const AuthPage = () => {
                 : (lang === "fr" ? "Envoyer le lien" : "Send reset link")}
             </Button>
           </form>
+
+          {mode === "login" && (
+            <section aria-labelledby="visitor-title" className="mt-6 rounded-xl border border-primary/20 bg-primary/5 p-4 space-y-3">
+              <div className="flex items-center gap-2 text-primary">
+                <Users className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <h3 id="visitor-title" className="font-display font-semibold text-sm">
+                  {lang === "fr" ? "Compte visiteur" : "Visitor account"}
+                </h3>
+              </div>
+              <p className="text-xs text-muted-foreground">
+                {lang === "fr" ? "Découvrez l’espace élève sans créer de compte." : "Explore the student space without creating an account."}
+              </p>
+              <dl className="space-y-2 text-xs">
+                <div>
+                  <dt className="text-muted-foreground">Email</dt>
+                  <dd className="font-mono font-medium break-all select-all">{VISITOR_ACCOUNT.email}</dd>
+                </div>
+                <div>
+                  <dt className="text-muted-foreground">{lang === "fr" ? "Mot de passe" : "Password"}</dt>
+                  <dd className="font-mono font-medium break-all select-all">{VISITOR_ACCOUNT.password}</dd>
+                </div>
+              </dl>
+              <Button type="button" variant="outline" className="w-full border-primary/30 text-primary" disabled={loading} onClick={() => {
+                setEmail(VISITOR_ACCOUNT.email);
+                setPassword(VISITOR_ACCOUNT.password);
+              }}>
+                {lang === "fr" ? "Préremplir le compte visiteur" : "Fill in visitor credentials"}
+              </Button>
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                {lang === "fr"
+                  ? "Compte partagé : vos ajouts sont visibles par les autres visiteurs. N’y déposez aucune donnée personnelle."
+                  : "Shared account: your additions are visible to other visitors. Do not upload any personal data."}
+              </p>
+            </section>
+          )}
 
           <div className="mt-6 text-center space-y-2">
             {mode === "login" && (
